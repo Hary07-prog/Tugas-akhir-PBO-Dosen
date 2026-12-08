@@ -1,0 +1,12 @@
+// Tempel isi file ini di https://dbdiagram.io (menu Import / editor) lalu Export > PNG => erd.png
+Table users { user_id int [pk, increment]  username varchar(50) [unique]  password_hash varchar(100)  full_name varchar(100)  role varchar(20) }
+Table faculties { faculty_id int [pk, increment]  faculty_code varchar(10) [unique]  faculty_name varchar(100) }
+Table study_programs { program_id int [pk, increment]  program_code varchar(10) [unique]  program_name varchar(100)  faculty_id int [ref: > faculties.faculty_id] }
+Table students { student_id int [pk, increment]  student_number varchar(20) [unique]  full_name varchar(100)  entry_year int  program_id int [ref: > study_programs.program_id] }
+Table lecturers { lecturer_id int [pk, increment]  lecturer_number varchar(20) [unique]  full_name varchar(100)  email varchar(100) }
+Table courses { course_id int [pk, increment]  course_code varchar(10) [unique]  course_name varchar(100)  credits int }
+Table academic_periods { period_id int [pk, increment]  period_name varchar(50) [unique]  is_active tinyint }
+Table class_schedules { schedule_id int [pk, increment]  course_id int [ref: > courses.course_id]  lecturer_id int [ref: > lecturers.lecturer_id]  period_id int [ref: > academic_periods.period_id]  class_name varchar(10)  day_of_week varchar(10)  start_time time  end_time time  room varchar(30)  capacity int }
+Table enrollments { enrollment_id int [pk, increment]  student_id int [ref: > students.student_id]  schedule_id int [ref: > class_schedules.schedule_id]  enrolled_at datetime }
+Table assignments { assignment_id int [pk, increment]  schedule_id int [ref: > class_schedules.schedule_id]  title varchar(150)  description text  due_date date }
+Table grades { grade_id int [pk, increment]  enrollment_id int [unique, ref: - enrollments.enrollment_id]  score decimal(5,2)  graded_at datetime }
